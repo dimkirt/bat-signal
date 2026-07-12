@@ -6,6 +6,12 @@ So: Bat Signal. A Chrome extension that gives trusted people an emergency-only w
 
 No accounts, no server of your own. Messages go through a random [ntfy.sh](https://ntfy.sh) topic and are verified with a 4-digit PIN.
 
+| Sender page | The alert | Popup |
+|---|---|---|
+| ![Sender page](screenshots/sender.png) | ![Alert window](screenshots/alert.png) | ![Extension popup](screenshots/popup.png) |
+
+The alert window flashes red at 2 Hz while the Nokia ringtone (synthesized with the Web Audio API, square waves, max volume) plays six times. It is not subtle. That's the point.
+
 ## How it works
 
 - On install, the extension generates a random channel ID (`bat-` + 16 chars) and a 4-digit PIN, stored locally.
