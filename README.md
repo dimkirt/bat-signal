@@ -19,11 +19,30 @@ The alert window flashes red at 2 Hz while the Nokia ringtone (synthesized with 
 - A sender posts `PIN:TheirName` to the channel. If the PIN matches, the extension fires a notification, plays an alarm via an offscreen document, and opens an alert popup.
 - Wrong PIN or malformed messages are silently dropped.
 
+## Install in Chrome
+
+The extension isn't on the Web Store; you load it from source:
+
+1. Clone or download this repo:
+
+   ```
+   git clone https://github.com/dimkirt/bat-signal.git
+   ```
+
+   (Or use Code → Download ZIP and unzip it somewhere permanent. Chrome loads the extension from this folder on every start, so don't delete it afterwards.)
+
+2. Open `chrome://extensions` in Chrome.
+3. Turn on **Developer mode** (toggle in the top-right corner).
+4. Click **Load unpacked** and select the `bat-signal` folder.
+5. Pin the extension: click the puzzle-piece icon in the toolbar, then the pin next to Bat Signal.
+
+Works the same in any Chromium browser (Brave, Edge, Arc).
+
 ## Setup
 
-1. Load the folder as an unpacked extension at `chrome://extensions` (Developer mode → Load unpacked).
-2. Click the extension icon and use **Copy setup info** to get your channel ID and PIN.
-3. Give `sender.html` to the people you trust, along with the channel and PIN. It's a standalone page; they can open it from disk or any static host. Query params `?channel=...&pin=...` pre-fill the form.
+1. Click the extension icon and use **Copy setup info** to get your channel ID and PIN.
+2. Give `sender.html` to the people you trust, along with the channel and PIN. It's a standalone page; they can open it from disk or any static host. Query params `?channel=...&pin=...` pre-fill the form.
+3. Have them send a signal (or click **Test Alarm** in the popup) to confirm the alert fires.
 
 Senders can also skip the page entirely and POST directly, e.g. from the HTTP Shortcuts app:
 
