@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>BAT SIGNAL ALERT</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    overflow: hidden;
+    user-select: none;
+  }
+  body.flash-on {
+    background: #ff0000;
+    color: white;
+  }
+  body.flash-off {
+    background: #1a0000;
+    color: #ff3333;
+  }
+  .icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-size: 32px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .message {
+    font-size: 22px;
+    margin-bottom: 32px;
+    text-align: center;
+    padding: 0 16px;
+  }
+  .dismiss-btn {
+    padding: 14px 48px;
+    font-size: 18px;
+    font-weight: 700;
+    border: 2px solid white;
+    border-radius: 8px;
+    background: rgba(0,0,0,0.3);
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  .dismiss-btn:hover {
+    background: rgba(0,0,0,0.5);
+  }
+  .time {
+    position: absolute;
+    bottom: 12px;
+    font-size: 13px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body class="flash-on">
+  <div class="icon">&#128680;</div>
+  <h1>Bat Signal</h1>
+  <div class="message" id="message">Someone needs you!</div>
+  <button class="dismiss-btn" id="dismissBtn">Dismiss</button>
+  <div class="time" id="time"></div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const sender = params.get('sender') || 'Someone';
+  document.getElementById('message').textContent = sender + ' needs you to call them!';
+  document.getElementById('time').textContent = new Date().toLocaleTimeString();
+
+  // Flash the background
+  let flashState = true;
+  const flashInterval = setInterval(() => {
+    flashState = !flashState;
+    document.body.className = flashState ? 'flash-on' : 'flash-off';
+  }, 500);
+
+  document.getElementById('dismissBtn').addEventListener('click', () => {
+    clearInterval(flashInterval);
+    // Tell background to stop the alarm
+    chrome.runtime.sendMessage({ action: 'stopAlarm' });
+    window.close();
+  });
+</script>
+</body>
+</html>
